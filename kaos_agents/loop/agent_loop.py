@@ -421,7 +421,7 @@ class AgentLoop(Program):
                     # rewrite plan §6 contract; some exceptions disallow
                     # arbitrary attribute assignment, so guard.
                     with contextlib.suppress(Exception):
-                        exc.turn_invocation = invocation  # ty: ignore[unresolved-attribute]
+                        exc.turn_invocation = invocation  # ty: ignore[missing-attribute]
                     invocation.finalize(error=exc)
                     raise
                 finally:

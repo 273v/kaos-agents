@@ -97,7 +97,7 @@ import subprocess
 import tempfile
 import time
 import traceback
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -435,7 +435,7 @@ async def record_live_test(
     *,
     out_dir: Path,
     extra_metadata: dict[str, Any] | None = None,
-) -> AsyncIterator[_Capture]:
+) -> AsyncGenerator[_Capture]:
     """Async context manager that captures every Call._execute during the block.
 
     On exit, writes a JSONL file at

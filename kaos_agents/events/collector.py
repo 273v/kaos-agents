@@ -30,7 +30,7 @@ unaffected because they never open a collector scope.
 from __future__ import annotations
 
 import contextvars
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 
@@ -84,7 +84,7 @@ _active_collector_var: contextvars.ContextVar[EventCollector | None] = contextva
 def collect_events(
     *,
     parent_span_id: str | None = None,
-) -> Iterator[EventCollector]:
+) -> Generator[EventCollector]:
     """Open a fresh event collector for the duration of the with-block.
 
     Yields an EventCollector. Nested collect_events contexts are

@@ -26,7 +26,7 @@ import contextvars
 import re
 import time
 import uuid
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Generator
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -359,7 +359,7 @@ class BaseAgent(KaosAgent):
 
     @classmethod
     @contextlib.contextmanager
-    def override_instructions(cls, augmented: str | None) -> Iterator[None]:
+    def override_instructions(cls, augmented: str | None) -> Generator[None]:
         """Push a per-call instructions override for the lifetime of the block.
 
         ContextVar-backed so the override is task-local and propagates across

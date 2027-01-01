@@ -263,7 +263,7 @@ def hook(  # type: ignore[misc]
         # registry / introspection see the per-instance identity, not
         # the FunctionHook class default. The HookRegistry calls
         # ``hook.metadata()`` — bind the instance's metadata directly.
-        function_hook.metadata = metadata_instance_factory(metadata)  # ty: ignore[invalid-assignment]
+        function_hook.metadata = metadata_instance_factory(metadata)
 
         if register:
             # Don't use ``registry or default_hook_registry`` — empty

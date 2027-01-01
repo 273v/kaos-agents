@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Dependencies
+
+- **The `[otel]` extra now requires `opentelemetry-api>=1.45.2`**, the first
+  release with the fixes for CVE-2026-114603 and CVE-2026-126360.
+- Lockfile security refresh: certifi 2026.11.20, dnspython 2.9.2, filelock
+  4.7.0, opentelemetry-api 1.46.2, pillow 13.0.0, pyjwt 2.15.1, transformers
+  5.27.1. aiohttp and multidict are no longer installed. CVE-2026-137940
+  (Pillow `ImageMath`) has no fixed release yet; this package does not use
+  `ImageMath`.
+
 ## [0.1.31] — 2026-09-22
 
 ### Fixed

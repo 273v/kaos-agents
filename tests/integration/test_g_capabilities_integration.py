@@ -335,7 +335,7 @@ class TestInvariantsRealOutputs:
 
         inv1 = StepInvariant(
             name="non-empty",
-            predicate=lambda t: bool(t and t.strip()),  # ty: ignore[unresolved-attribute]
+            predicate=lambda t: bool(t and t.strip()),  # ty: ignore[missing-attribute]
             message_on_violation="Output must not be empty.",
         )
         inv2 = StepInvariant(

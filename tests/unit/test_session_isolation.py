@@ -118,7 +118,7 @@ async def _drive_invocation_tool(
     real_runner = runner_mod.Runner
     runner_mod.Runner = _StubRunner
     try:
-        result = await tool.execute(inputs, context=context)  # ty: ignore[unresolved-attribute]
+        result = await tool.execute(inputs, context=context)  # ty: ignore[missing-attribute]
     finally:
         runner_mod.Runner = real_runner
     captured["result_is_error"] = bool(getattr(result, "isError", False))

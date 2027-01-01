@@ -133,7 +133,8 @@ class Trigger(KaosEvent, register=False):
     payload: Mapping[str, Any] = Field(default_factory=dict)
     occurred_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     correlation_id: str | None = None  # for trace correlation
-    metadata: Mapping[str, str] = Field(default_factory=dict)
+    # Instance field deliberately shadows the ``KaosEvent.metadata`` classmethod.
+    metadata: Mapping[str, str] = Field(default_factory=dict)  # ty: ignore[incompatible-attribute-override]
 
     # ---- source-tagged factories --------------------------------------
 
