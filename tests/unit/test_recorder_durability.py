@@ -159,7 +159,7 @@ def _spawn_with_method(method: str, target: Any, args: tuple[Any, ...]) -> multi
     # ``BaseContext.Process`` is the canonical multiprocessing entry
     # point; ty's stub doesn't model it via __getattr__, so widen the
     # access manually.
-    proc: multiprocessing.Process = ctx.Process(target=target, args=args)  # ty: ignore[unresolved-attribute]
+    proc: multiprocessing.Process = ctx.Process(target=target, args=args)  # ty: ignore[missing-attribute]
     proc.start()
     return proc
 

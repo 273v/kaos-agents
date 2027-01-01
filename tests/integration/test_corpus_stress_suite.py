@@ -132,7 +132,7 @@ def _has_ocr() -> bool:
     try:
         import shutil
 
-        import pytesseract  # noqa: F401  # ty: ignore[unresolved-import]
+        import pytesseract  # noqa: F401  # ty: ignore[import-not-found]
     except ImportError:
         return False
     return shutil.which("tesseract") is not None

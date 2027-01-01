@@ -89,7 +89,7 @@ class Perceiver(Program):
         """View of the perceiver's filtered (read-only) tool set."""
         return self._read_only_tools
 
-    async def forward(self, query: PerceptionQuery) -> PerceptionResult:  # ty: ignore[invalid-method-override]
+    async def forward(self, query: PerceptionQuery) -> PerceptionResult:  # ty: ignore[incompatible-method-override]
         """Consult sources in order; return items + refusal as appropriate."""
         sources_consulted: list[str] = []
         items: list[PerceptionItem] = []

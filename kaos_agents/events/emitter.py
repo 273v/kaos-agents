@@ -17,7 +17,7 @@ import contextlib
 import contextvars
 import time
 import uuid
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
@@ -335,7 +335,7 @@ _active_emitter_var: contextvars.ContextVar[EventEmitter | None] = contextvars.C
 
 
 @contextmanager
-def use_emitter(emitter: EventEmitter) -> Iterator[EventEmitter]:
+def use_emitter(emitter: EventEmitter) -> Generator[EventEmitter]:
     """Make ``emitter`` the active EventEmitter for the duration of the with-block.
 
     Helpers deep in the call stack (e.g. tool execution wrappers in
